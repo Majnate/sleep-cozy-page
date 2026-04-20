@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Cozy Smart Mask - Kickstarter Campaign</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f7f7f6 0%, #fafafa 100%);
+            color: #282828;
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        .header {
+            background-color: #fff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .header:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #05CE78 0%, #04b368 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            color: #282828;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #05CE78;
+            background-color: rgba(5, 206, 120, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            opacity: 0.98;
+            letter-spacing: 0.3px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Left Column - Campaign Content */
+        .campaign-content {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .campaign-section {
+            margin-bottom: 40px;
+        }
+
+        .campaign-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .campaign-section img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .campaign-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #0a0a0a;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #282828 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .campaign-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #282828;
+            margin-bottom: 20px;
+        }
+
+        /* Right Column - Pledge Box */
+        .pledge-sidebar {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .pledge-box {
+            background-color: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pledge-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .pledge-amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: #05CE78;
+            margin-bottom: 10px;
+        }
+
+        .pledge-info {
+            margin-bottom: 20px;
+        }
+
+        .pledge-info p {
+            font-size: 16px;
+            color: #656969;
+            margin-bottom: 8px;
+        }
+
+        .pledge-info strong {
+            color: #0a0a0a;
+            font-size: 18px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e6e6e6;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #05CE78 0%, #04b368 100%);
+            width: 85%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(5, 206, 120, 0.3);
+        }
+
+        .campaign-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background-color: rgba(5, 206, 120, 0.05);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a0a0a;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #656969;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #05CE78 0%, #04b368 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(5, 206, 120, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(5, 206, 120, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .secondary-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #fff;
+            color: #0a0a0a;
+            border: 2px solid #e6e6e6;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-button:hover {
+            border-color: #05CE78;
+            background-color: rgba(5, 206, 120, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 206, 120, 0.15);
+        }
+
+        /* Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #f7f7f6 0%, #fafafa 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(229, 229, 229, 0.8);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(5, 206, 120, 0.15);
+            border-color: rgba(5, 206, 120, 0.3);
+        }
+
+        .feature-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #0a0a0a;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            color: #656969;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .pledge-sidebar {
+                position: static;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e6e6e6 50%, transparent 100%);
+            margin: 40px 0;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #05CE78 0%, #04b368 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(5, 206, 120, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.35);
+        }
+
+        .highlight-box h2 {
+            color: white;
+            margin-bottom: 15px;
+            letter-spacing: -0.3px;
+        }
+
+        .highlight-box p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="nav-container">
+            <div class="logo">KICKSTARTER</div>
+            <div class="nav-links">
+                <a href="#campaign">Campaign</a>
+                <a href="#features">Features</a>
+                <a href="#faq">FAQ</a>
+                <a href="#updates">Updates</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>The Sleep Cozy Smart Mask</h1>
+        <p>Transform Your Sleep with Advanced Technology & Ultimate Comfort</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Column: Campaign Content -->
+        <div class="campaign-content">
+            <!-- Hero Image -->
+            <div class="campaign-section">
+                <img src="images/the-sleep-cozy-1.png" alt="Sleep Cozy Smart Mask Hero">
+            </div>
+
+            <!-- Introduction -->
+            <div class="campaign-section">
+                <span class="badge">🚀 LIVE NOW</span>
+                <h2>A Better, More Comfortable Way to Sleep</h2>
+                <p>
+                    Say goodbye to restless nights and hello to deep, rejuvenating sleep. The Sleep Cozy Smart Mask 
+                    combines cutting-edge technology with luxurious comfort to help you fall asleep faster and stay 
+                    asleep longer.
+                </p>
+                <img src="images/A-Better-More-Comfortable-03.png" alt="Better Sleep">
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Turn Off the Day -->
+            <div class="campaign-section">
+                <h2>Turn Off The Day, Slip Into The Night</h2>
+                <img src="images/Turn-off-the-day-02.png" alt="Turn off the day">
+                <p>
+                    Life is stressful. Work deadlines, family responsibilities, endless notifications—it all adds up. 
+                    The Sleep Cozy Smart Mask helps you create a sanctuary of calm, blocking out the chaos and 
+                    guiding you into peaceful slumber.
+                </p>
+            </div>
+
+            <!-- Key Features -->
+            <div class="campaign-section" id="features">
+                <h2>Just Look at These Features!</h2>
+                <p>The Sleep Cozy Smart Mask includes them all:</p>
+                <img src="images/04-Just-look-at-these-features.png" alt="Key Features">
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>🎧 Ultra-Thin Stereo Headphones</h3>
+                        <p>Perfect for side sleepers with crystal-clear audio</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🔋 12 Hours Wireless Audio</h3>
+                        <p>All-night battery life for uninterrupted sleep</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🎵 24 Soothing Sounds</h3>
+                        <p>Curated library of sleep-inducing audio</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📞 Hands-Free Calling</h3>
+                        <p>Built-in microphone for calls without removal</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>❄️ Hot & Cold Therapy</h3>
+                        <p>Gel insert for headache and eye relief</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🌑 Total Blackout</h3>
+                        <p>Complete light blocking for deeper sleep</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Designed to Help -->
+            <div class="campaign-section">
+                <h2>Designed to Help You Fall Asleep Faster</h2>
+                <img src="images/05-Designed-to-help.png" alt="Product Design">
+                <p>
+                    Every detail has been meticulously crafted for your comfort and convenience:
+                </p>
+                <ul style="font-size: 18px; line-height: 2; margin-left: 20px;">
+                    <li><strong>Built-in Rechargeable Battery</strong> – No need for constant charging</li>
+                    <li><strong>White Noise Library</strong> – Mask external disturbances</li>
+                    <li><strong>Unique Heat & Cold Therapy</strong> – Soothe headaches and tension</li>
+                    <li><strong>Soft Velvet Microfiber</strong> – Gentle on skin, luxurious feel</li>
+                    <li><strong>Adjustable Custom Fit</strong> – One size fits all comfortably</li>
+                    <li><strong>Ultra-Thin Stereo Speakers</strong> – No pressure on ears</li>
+                </ul>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Stress Relief -->
+            <div class="campaign-section">
+                <div class="highlight-box">
+                    <h2>Feeling a Little Stressed?</h2>
+                    <p>Take a minute to relax with Sleep Cozy</p>
+                </div>
+                <img src="images/06-Feeling-a-little-stressed.png" alt="Stress Relief">
+            </div>
+
+            <!-- Heat and Cold Therapy -->
+            <div class="campaign-section">
+                <h2>The Heat and Cold Therapy Feature</h2>
+                <img src="images/07-The-Heat-and-Cold-Therapy.png" alt="Therapy Feature">
+                <p>
+                    The gel insert slips into a zippered pocket to help relieve headaches, eye fatigue, 
+                    swelling, and inflammation. Cool or heat for 10 minutes first for optimal results.
+                </p>
+                <ul style="font-size: 18px; line-height: 2; margin-left: 20px;">
+                    <li><strong>Cold Therapy:</strong> Nighttime relief from tension and puffiness</li>
+                    <li><strong>Warm Therapy:</strong> Relieves eye strain, sinus pressure, and dry eyes</li>
+                </ul>
+            </div>
+
+            <!-- Audio Library -->
+            <div class="campaign-section">
+                <h2>Large Audio Library of Soothing Sleep Sounds</h2>
+                <img src="images/09-Large-Audio-Library-of-Soothing-Sleep-Sounds.png" alt="Audio Library">
+                <p>
+                    Choose from 24 professionally curated sounds across multiple categories:
+                </p>
+                <ul style="font-size: 18px; line-height: 2; margin-left: 20px;">
+                    <li>🌿 <strong>Nature Sounds:</strong> Rain, Brook, Thunder, Wind, Ocean Waves, Birds, Frogs, Crickets, Summer Night</li>
+                    <li>🔥 <strong>Ambient Environments:</strong> Bonfire, Coffee House, Train</li>
+                    <li>⏰ <strong>Calming Rhythms:</strong> Clock, Keyboard, Piano, Wind Chimes</li>
+                    <li>🔊 <strong>Noise Types:</strong> White Noise, Pink Noise, Brown Noise, Fan</li>
+                    <li>🎵 <strong>Music:</strong> Relaxing Music</li>
+                </ul>
+            </div>
+
+            <!-- Product Overview -->
+            <div class="campaign-section">
+                <h2>Sleep Cozy Will Help You Fall Asleep Faster</h2>
+                <img src="images/10-The-Sleep-Cozy.png" alt="Product Overview">
+            </div>
+
+            <!-- What's in the Box -->
+            <div class="campaign-section">
+                <h2>Complete Box Contents</h2>
+                <img src="images/11-Complete-Box.png" alt="Box Contents">
+                <ul style="font-size: 18px; line-height: 2; margin-left: 20px;">
+                    <li>✅ Sleep Cozy Smart Mask</li>
+                    <li>✅ USB Charging Cable</li>
+                    <li>✅ Travel Pouch</li>
+                    <li>✅ Gel Therapy Insert (hot/cold)</li>
+                    <li>✅ User Instructions</li>
+                    <li>✅ FREE Mystery Gift!</li>
+                </ul>
+            </div>
+
+            <!-- Special Pricing -->
+            <div class="campaign-section">
+                <div class="highlight-box">
+                    <h2>Special Launch Pricing</h2>
+                    <div style="font-size: 64px; font-weight: 700; margin: 20px 0;">$51</div>
+                    <p style="font-size: 24px;">Save $9 (Regular Price $60)</p>
+                    <p style="font-size: 18px; margin-top: 20px;">+ FREE SHIPPING<br>+ FREE MYSTERY GIFT</p>
+                </div>
+                <img src="images/12-Price.png" alt="Pricing">
+            </div>
+
+            <!-- Timeline -->
+            <div class="campaign-section">
+                <h2>Production Timeline</h2>
+                <img src="images/13-Timeline.png" alt="Timeline">
+                <p>
+                    We're committed to delivering a quality product on time. Here's our production schedule:
+                </p>
+                <ul style="font-size: 18px; line-height: 2; margin-left: 20px;">
+                    <li><strong>Phase 01:</strong> Final Preparation – Design finalization and pre-production checks</li>
+                    <li><strong>Phase 02:</strong> Manufacturing – Mass production begins</li>
+                    <li><strong>Phase 03:</strong> Quality Control – Rigorous testing and inspection</li>
+                    <li><strong>Phase 04:</strong> Shipping – Delivery to backers worldwide</li>
+                </ul>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="campaign-section" id="faq">
+                <h2>Frequently Asked Questions</h2>
+                <div style="background-color: #f7f7f6; padding: 30px; border-radius: 8px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 10px;">How long does the battery last?</h3>
+                    <p>The Sleep Cozy provides up to 12 hours of continuous wireless audio playback on a single charge.</p>
+                    
+                    <h3 style="margin-top: 25px; margin-bottom: 10px;">Is it comfortable for side sleepers?</h3>
+                    <p>Absolutely! The ultra-thin speakers are specifically designed to be comfortable for side sleepers.</p>
+                    
+                    <h3 style="margin-top: 25px; margin-bottom: 10px;">Can I wash the mask?</h3>
+                    <p>Yes, the electronic components are removable, and the fabric portion is hand-washable.</p>
+                    
+                    <h3 style="margin-top: 25px; margin-bottom: 10px;">What's included in the box?</h3>
+                    <p>You'll receive the Smart Mask, charging cable, travel pouch, gel therapy insert, instructions, and a mystery gift!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Pledge Sidebar -->
+        <div class="pledge-sidebar">
+            <div class="pledge-box">
+                <div class="pledge-amount">$51</div>
+                <p style="color: #656969; margin-bottom: 20px;">pledged of $10,000 goal</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div class="campaign-stats">
+                    <div class="stat">
+                        <div class="stat-number">847</div>
+                        <div class="stat-label">Backers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$43,197</div>
+                        <div class="stat-label">Pledged</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">Days Left</div>
+                    </div>
+                </div>
+
+                <button class="cta-button">Back this project</button>
+                <button class="secondary-button">❤️ Remind me</button>
+
+                <div class="divider"></div>
+
+                <div class="pledge-info">
+                    <p><strong>Early Bird Special</strong></p>
+                    <p>Sleep Cozy Smart Mask</p>
+                    <p style="font-size: 24px; color: #05CE78; font-weight: 700;">$51</p>
+                    <p style="color: #656969;">Includes:</p>
+                    <ul style="margin-left: 20px; color: #656969;">
+                        <li>1x Sleep Cozy Smart Mask</li>
+                        <li>1x Charging Cable</li>
+                        <li>1x Travel Pouch</li>
+                        <li>1x Gel Therapy Insert</li>
+                        <li>Free Shipping Worldwide</li>
+                        <li>Free Mystery Gift</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #656969;"><strong>Estimated Delivery:</strong> June 2026</p>
+                    <p style="color: #656969;"><strong>Ships to:</strong> Anywhere in the world</p>
+                </div>
+
+                <button class="cta-button" style="margin-top: 20px;">Pledge $51</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
